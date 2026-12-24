@@ -170,6 +170,9 @@ function va(i){
   $('ap').textContent=n===P.length-1?'Remballer le cadeau':n===1?'Tourner la page':'Page suivante';
 }
 va(0);B.dataset.e='cadeau';
+// toutes les photos se chargent en fond, page après page, dès l'ouverture
+addEventListener('load',async()=>{for(let i=0;i<P.length;i++){charge(i);
+  await Promise.all([...P[i].querySelectorAll('img')].map(g=>g.complete?0:new Promise(r=>{g.addEventListener('load',r);g.addEventListener('error',r)})))}});
 const dodo=t=>new Promise(r=>setTimeout(r,t));
 async function remballe(){
   libre=false;B.classList.add('fini');va(0);await dodo(950);   // le livre se referme
