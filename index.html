@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pour Jade</title>
+<meta name="claude:search" content="Un cadeau d'anniversaire interactif : on appuie sur un paquet posé devant un sapin de Noël, il s'ouvre et un livre de photos « Nos moments » en sort. On tourne les pages mois par mois jusqu'à 2027, puis le cadeau se remballe et se pose au pied du sapin. Carte d'anniversaire animée, album photo, livre souvenir.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mur:#a63d3a;--mur2:#973532;--sol:#6b3a26;--sol2:#5a2f1e;--sapin:#1f5140;--sapin2:#173f32;--beurre:#fcf0b6;--creme:#f6efe4;--encre:#2e211b;
+--pl:min(86vw,410px,59vh);--ph:calc(var(--pl)*1.42);--b:min(54vw,250px,30vh)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--mur);color:var(--encre);font:400 16px/1.55 Montserrat,Helvetica,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid var(--beurre);outline-offset:4px}
+h1,h2,.it{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;margin:0;line-height:1.08;text-wrap:balance}
+#scene{position:fixed;inset:0;overflow:hidden;background:var(--mur)}
+.raies{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--mur) 0 34px,var(--mur2) 34px 68px)}
+.sol{position:absolute;left:0;right:0;bottom:0;height:23%;background:var(--sol);border-top:12px solid var(--creme)}
+.tapis{position:absolute;left:50%;bottom:7%;width:min(118vw,760px);height:12%;transform:translateX(-50%);border-radius:50%;background:#d98a72;border:8px solid var(--creme)}
+.cadre{position:absolute;left:max(5vw,calc(50% - 400px));top:33%;width:min(26vw,170px)}
+.arbre{position:absolute;bottom:13%;left:calc(50% + min(15vw,110px));transform:translateX(-50%);height:62%;max-width:none}
+.lum{animation:clin 2.4s steps(1) infinite}.lum.b{animation-delay:-1.2s}
+@keyframes clin{50%{fill:#e8a33d}}
+#titre{position:absolute;top:max(5.5%,26px);left:0;right:0;text-align:center;color:var(--beurre);padding:0 20px;transition:opacity .25s}
+#titre h1{font-size:clamp(30px,9vw,68px)}
+#boite{position:fixed;left:50%;bottom:10%;width:var(--b);height:var(--b);margin-left:calc(var(--b)/-2);z-index:3;transition:transform .6s ease-in}
+#boite svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#couv{transform-box:view-box;transform-origin:50% 30%}
+body[data-e=cadeau] #boite{animation:bouge 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bouge{0%,72%,100%{transform:none}78%{transform:rotate(-3deg)}84%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}}
+#aide{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;color:var(--beurre);font-weight:600;z-index:4;pointer-events:none}
+body:not([data-e=cadeau],[data-e=ferme],[data-e=range]) #couv{animation:vole .75s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes vole{12%{transform:translateY(6px)}100%{transform:translate(20px,-900px) rotate(38deg)}}
+body:not([data-e=cadeau],[data-e=range]) :is(#titre,#aide){opacity:0}
+body[data-e=ferme] #couv{animation:pose .8s cubic-bezier(.5,0,.8,.6) both}
+@keyframes pose{0%{transform:translate(20px,-900px) rotate(38deg)}80%{transform:none}90%{transform:translateY(5px)}100%{transform:none}}
+body[data-e=range] #boite{transform:translate(calc(-1*min(25vw,250px)),-3vh) scale(.62);transition:transform .9s ease-in-out}
+#boite{transform-origin:50% 100%}
+body:is([data-e=livre],[data-e=lecture]) #boite{transform:translateY(160%);visibility:hidden;transition:transform .6s ease-in,visibility 0s .6s}
+body:is([data-e=livre],[data-e=lecture]) #couv{visibility:hidden}
+#voile{position:fixed;inset:0;background:#2e211b;opacity:0;transition:opacity .5s;pointer-events:none;z-index:4}
+body:is([data-e=livre],[data-e=lecture]) #voile{opacity:.62}
+.bout{position:absolute;left:50%;bottom:calc(8% + var(--b)*.7);width:11px;height:17px;z-index:5;animation:pluie 1.7s cubic-bezier(.15,.6,.5,1) forwards}
+@keyframes pluie{45%{transform:translate(calc(var(--x)*.8),var(--y)) rotate(var(--r));opacity:1}100%{transform:translate(var(--x),40vh) rotate(calc(var(--r)*2));opacity:0}}
+
+#livre{position:fixed;left:50%;top:calc(50% - 26px);width:var(--pl);height:var(--ph);margin:calc(var(--ph)/-2) 0 0 calc(var(--pl)/-2);perspective:1700px;z-index:2;visibility:hidden;transform:translateY(calc(40vh + 26px - var(--b)*.32)) scale(.28);transition:transform .8s cubic-bezier(.2,.8,.3,1);touch-action:pan-y}
+body:is([data-e=dedans],[data-e=ferme]) #livre{visibility:visible}
+body:is([data-e=ouvre],[data-e=ressort]) #livre{visibility:visible;transform:translateY(4vh) scale(.4)}
+body:is([data-e=livre],[data-e=lecture]) #livre{visibility:visible;transform:none;z-index:5}
+@media(min-width:860px){body[data-e=lecture] #livre{transform:translateX(50%)}}
+.p{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.3,1);pointer-events:none}
+.p.ici{pointer-events:auto}
+.p.t{transform:rotateY(-180deg)}
+.r,.v{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 10px 10px 3px;overflow:hidden;background:var(--creme);border:1px solid #dccdb7}
+.v{transform:rotateY(180deg);border-radius:10px 3px 3px 10px;background:#efe3cf}
+.r{border-left:7px solid #e2d3bb;padding:6% 6% 5%;display:flex;flex-direction:column}
+.couverture .r{background:var(--sapin);border:0;border-left:14px solid var(--sapin2);color:var(--beurre);align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.couverture .r::after{content:"";position:absolute;inset:16px;border:2px solid var(--beurre);border-radius:4px;pointer-events:none}
+.couverture .v{background:var(--beurre)}
+.couverture h2{font-size:calc(var(--pl)*.175)}
+.couverture p{margin:14px 0 0;font-size:calc(var(--pl)*.05);font-weight:500}
+.mot{justify-content:center}
+.mot .r{justify-content:center;padding:10%}
+.mot h2{font-size:calc(var(--pl)*.115);margin-bottom:7%}
+.mot p{margin:0 0 5%;font-size:max(15px,calc(var(--pl)*.045))}
+.mois h2{font-size:calc(var(--pl)*.125);margin:0 0 3%;padding-left:2%}
+.gr{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4%}
+.gr button{background:#fff;padding:5px 5px 14px;border:1px solid #e2d6c4;transform:rotate(var(--a));height:100%;width:100%}
+.gr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;background:#e7dac6}
+.gr.n1{grid-template:minmax(0,1fr)/minmax(0,1fr);padding:4% 6%}
+.gr.n2{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr);padding:0 9%}
+.gr.mix{grid-template:repeat(2,minmax(0,1fr)) minmax(0,1.35fr)/repeat(2,minmax(0,1fr));gap:3%}.gr.mix .large{grid-column:1/3;order:-1;width:80%;justify-self:center}
+.gr.n3 button:first-child{grid-column:1/3}
+.fin .r{background:var(--beurre);justify-content:center;padding:6% 9%}
+.fin h2{font-size:calc(var(--pl)*.3);line-height:.95;font-style:normal;margin-bottom:4%}
+.fin .it{font-size:calc(var(--pl)*.073);margin-bottom:5%}
+.fin p{margin:0 0 3.5%;font-size:max(14px,calc(var(--pl)*.041));line-height:1.5}
+.fin .signe{font-size:calc(var(--pl)*.1);margin:2% 0 0}
+.fin .tag{font-weight:600;margin:2% 0 0}
+
+#nav{position:fixed;left:0;right:0;bottom:max(12px,2vh);z-index:6;display:none;justify-content:center;align-items:center;gap:14px;color:var(--creme)}
+body[data-e=lecture] #nav{display:flex}
+#nav button{min-width:48px;height:48px;padding:0 20px;border-radius:24px;background:var(--beurre);color:var(--encre);font-weight:600}
+#nav button[disabled]{visibility:hidden}
+#ouvrir{position:fixed;left:0;right:0;bottom:max(18px,3vh);text-align:center;color:var(--beurre);font-weight:600;z-index:6;display:none;pointer-events:none;margin:0}
+body[data-e=livre]:not(.fini) #ouvrir{display:block}
+#grand{position:fixed;inset:0;z-index:9;background:#2e211b;display:none;align-items:center;justify-content:center;padding:14px;width:100%}
+#grand.on{display:flex}
+#grand img{max-width:100%;max-height:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body data-e="cadeau">
+<div id="scene">
+  <div class="raies"></div>
+  <svg class="cadre" viewBox="0 0 170 210" role="img" aria-label="Tableau : une plage de la Réunion avec un palmier">
+    <path d="M85 0v14" stroke="#f6efe4" stroke-width="2"/>
+    <rect y="12" width="170" height="198" fill="#6b3a26"/><rect x="11" y="23" width="148" height="176" fill="#f6c9a0"/>
+    <circle cx="112" cy="76" r="20" fill="#fcf0b6"/>
+    <path d="M11 132 58 78l16 14 18-10 67 50z" fill="#8c5a6b"/><path d="M58 78 11 132h38z" fill="#75485a"/>
+    <path d="M11 130h148v34H11z" fill="#3f8f95"/><path d="M11 160q70-16 148 4v35H11z" fill="#f6e2b8"/>
+    <path d="M52 186q-2-52 14-84" fill="none" stroke="#5a2f1e" stroke-width="6"/>
+    <g fill="#1f5140"><path d="M66 102q-26-20-46 2 26-6 46-2z"/><path d="M66 102q-20-34-44-24 28 6 44 24z"/><path d="M66 102q4-32 32-30-22 8-32 30z"/><path d="M66 102q28-18 44 6-24-10-44-6z"/><path d="M66 102q20 2 24 28-10-20-24-28z"/></g>
+  </svg>
+  <div class="sol"></div><div class="tapis"></div>
+  <svg class="arbre" viewBox="0 0 400 560" aria-hidden="true">
+    <path d="M176 470h48v52h-48z" fill="#5a2f1e"/><path d="M142 506h116l-13 54H155z" fill="#8f302c"/><path d="M142 506h116l-3 13H145z" fill="#f6efe4"/>
+    <g fill="#1f5140"><path d="M200 236C168 330 100 420 24 472q30 22 60 4 28 24 58 4 28 22 58 0 30 22 58 0 30 20 58-4 30 18 60-4C300 420 232 330 200 236z"/></g>
+    <path d="M200 236c32 94 100 184 176 236-30 22-60 4-60 4-28 24-58 4-58 4-16 12-34 10-34 10 10-90-4-180-24-254z" fill="#173f32"/>
+    <path d="M200 140c-24 82-78 156-138 198q26 18 50 2 22 20 46 2 20 18 42 0 22 18 42 0 24 18 46-2 24 16 50-2c-60-42-114-116-138-198z" fill="#266350"/>
+    <path d="M200 140c24 82 78 156 138 198-26 18-50 2-50 2-22 20-46 2-46 2-10 8-22 8-22 8 6-76-4-150-20-210z" fill="#1c4a3a"/>
+    <path d="M200 46c-18 70-58 126-102 160q20 14 40 2 16 16 34 2 14 14 28 0 14 14 28 0 18 14 34-2 20 12 40-2c-44-34-84-90-102-160z" fill="#2f7560"/>
+    <path d="M200 46c18 70 58 126 102 160-20 14-40 2-40 2-16 16-34 2-34 2-6 6-12 6-12 6 4-60-2-120-16-170z" fill="#235847"/>
+    <path d="m200 8 11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z" fill="#fcf0b6"/>
+    <g fill="none" stroke="#f6efe4" stroke-width="3"><path d="M132 176q70 46 138-14"/><path d="M96 306q104 62 208-10"/><path d="M58 440q140 60 282-12"/></g>
+    <g fill="#c94f45"><circle cx="172" cy="150" r="11"/><circle cx="242" cy="222" r="13"/><circle cx="140" cy="268" r="13"/><circle cx="262" cy="372" r="14"/><circle cx="110" cy="396" r="14"/><circle cx="318" cy="448" r="13"/></g>
+    <g fill="#f6efe4"><circle cx="218" cy="118" r="8"/><circle cx="168" cy="224" r="9"/><circle cx="238" cy="292" r="10"/><circle cx="182" cy="384" r="11"/><circle cx="306" cy="396" r="9"/></g>
+    <g fill="#fcf0b6"><circle class="lum" cx="152" cy="188" r="6"/><circle class="lum b" cx="200" cy="199" r="6"/><circle class="lum" cx="246" cy="183" r="6"/><circle class="lum b" cx="122" cy="319" r="6"/><circle class="lum" cx="172" cy="334" r="6"/><circle class="lum b" cx="228" cy="331" r="6"/><circle class="lum" cx="280" cy="310" r="6"/><circle class="lum b" cx="92" cy="453" r="6"/><circle class="lum" cx="150" cy="466" r="6"/><circle class="lum b" cx="214" cy="468" r="6"/><circle class="lum" cx="284" cy="452" r="6"/></g>
+  </svg>
+  <div id="titre"><h1>Joyeux anniversaire<br>Jadoux</h1></div>
+  <div id="aide">Appuie sur le cadeau</div>
+</div>
+  <button id="boite" aria-label="Ouvrir le cadeau">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <ellipse cx="120" cy="230" rx="118" ry="11" fill="#b56a55"/>
+      <path d="M22 84h196v146H22z" fill="#fcf0b6"/><path d="M164 84h54v146h-54z" fill="#ecdc94"/>
+      <path d="M102 84h36v146h-36z" fill="#c94f45"/>
+      <g id="couv">
+        <path d="M12 56h216v36H12z" fill="#fff6cc"/><path d="M164 56h64v36h-64z" fill="#f3e6a6"/><path d="M12 92h216v6H12z" fill="#d9c67a"/>
+        <path d="M102 56h36v42h-36z" fill="#d8645a"/>
+        <path d="M120 56C96 8 48 2 46 28c-2 20 40 28 74 28z" fill="#c94f45"/><path d="M120 56c24-48 72-54 74-28 2 20-40 28-74 28z" fill="#d8645a"/>
+        <path d="M112 50C96 26 68 18 66 30c0 10 26 18 46 20zM128 50c16-24 44-32 46-20 0 10-26 18-46 20z" fill="#8f302c"/>
+        <rect x="106" y="42" width="28" height="20" rx="6" fill="#b0403a"/>
+      </g>
+      <g transform="rotate(-6 176 160)"><path d="M146 126h78v62h-78l-14-31z" fill="#f6efe4"/><circle cx="146" cy="157" r="4" fill="#a63d3a"/>
+        <text x="186" y="152" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="16" fill="#2e211b">Pour toi,</text><text x="186" y="172" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="16" fill="#2e211b">ma bestie</text></g>
+    </svg>
+  </button>
+<div id="voile"></div>
+<div id="livre" aria-live="polite"></div>
+<p id="ouvrir">Appuie sur le livre</p>
+<nav id="nav" aria-label="Pages du livre"><button id="av">Retour</button><button id="ap">Page suivante</button></nav>
+<button id="grand" aria-label="Fermer la photo"><img alt=""></button>
+
+<script src="photos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body,L=$('livre');
+const NOMS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const mois=(window.MOIS||[]).filter(m=>m.photos.length);
+const A=[-2.2,1.6,1.8,-1.4];
+const pages=[
+ ['couverture','<h2>Nos moments</h2><p>Jade et Sofie, 2026</p>'],
+ ['mot','<h2>Pour toi, ma bestie</h2><p>Je voulais te souhaiter un joyeux anniversaire, Jade.</p><p>Sache que je tiens beaucoup à toi.</p><p>Et comme on en a vécu, des choses, cette année, je t’ai fait un petit livre avec nos moments.</p>'],
+ ...mois.map(m=>['mois',`<h2>${NOMS[m.mois-1]}</h2><div class="gr n${m.photos.length}">${m.photos.map((s,i)=>`<button style="--a:${A[i%4]}deg" aria-label="Agrandir la photo"><img data-src="${s}" alt="Jade et Sofie, ${NOMS[m.mois-1].toLowerCase()} 2026"></button>`).join('')}</div>`]),
+ ['fin','<h2>2027</h2><div class="it">Pour encore plus de moments ensemble</div><p>J’espère que tu vas bien profiter de tes vacances à l’île de la Réunion, chez toi.</p><p>Hâte de te retrouver fin janvier à Montpellier, comme ça je pourrai te donner tes cadeaux.</p><p>Profite, et à très vite. Un gros bisou.</p><div class="it signe">Sofie</div><p class="tag">#mabestie</p>']];
+L.innerHTML=pages.map(([c,h])=>`<section class="p ${c}"><div class="r">${h}</div><div class="v"></div></section>`).join('');
+const P=[...L.children];let n=0,libre=false;
+const charge=i=>P[i]?.querySelectorAll('img[data-src]').forEach(g=>{g.src=g.dataset.src;g.removeAttribute('data-src')});
+function va(i){
+  n=Math.max(0,Math.min(P.length-1,i));
+  P.forEach((p,k)=>{p.classList.toggle('t',k<n);p.classList.toggle('ici',k===n);p.inert=k!==n;p.style.zIndex=k<n?k+1:P.length*2-k});
+  charge(n);charge(n+1);charge(n+2);
+  B.dataset.e=n?'lecture':'livre';
+  $('ap').textContent=n===P.length-1?'Remballer le cadeau':n===1?'Tourner la page':'Page suivante';
+}
+va(0);B.dataset.e='cadeau';
+const dodo=t=>new Promise(r=>setTimeout(r,t));
+async function remballe(){
+  libre=false;B.classList.add('fini');va(0);await dodo(950);   // le livre se referme
+  B.dataset.e='ressort';await dodo(900);                       // il se place au-dessus de la boîte
+  B.dataset.e='dedans';await dodo(800);                        // il rentre dedans
+  B.dataset.e='ferme';await dodo(1000);                        // le couvercle retombe
+  $('titre').firstElementChild.innerHTML='À très vite<br>Jade';
+  $('aide').textContent='Appuie sur le cadeau pour le rouvrir';
+  B.dataset.e='range';B.classList.remove('fini');              // le paquet va au pied du sapin
+}
+$('boite').onclick=async()=>{
+  if(B.dataset.e==='range'){B.dataset.e='cadeau';await dodo(600)}
+  if(B.dataset.e!=='cadeau')return;
+  B.dataset.e='ouvre';
+  const C=['#fcf0b6','#f6efe4','#c94f45','#2f7560','#d98a72'];
+  for(let i=0;i<34;i++){const b=document.createElement('i');b.className='bout';
+    b.style.cssText=`background:${C[i%5]};--x:${(Math.random()-.5)*90}vw;--y:${-20-Math.random()*45}vh;--r:${Math.random()*700-350}deg;animation-delay:${Math.random()*.12}s`;
+    $('scene').append(b);setTimeout(()=>b.remove(),2100)}
+  setTimeout(()=>{B.dataset.e='livre'},1100);setTimeout(()=>{libre=true},1500);
+};
+let x0=null,y0=0,glisse=false;
+L.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;glisse=false});
+addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0,h=e.clientY-y0;x0=null;
+  if(libre&&Math.abs(d)>40&&Math.abs(d)>Math.abs(h)){glisse=true;setTimeout(()=>{glisse=false},50);va(n+(d<0?1:-1))}});
+// deux photos en largeur + deux en hauteur : les larges prennent chacune une ligne, pour ne couper personne
+L.addEventListener('load',e=>{const g=e.target.closest('.gr');if(!g)return;const t=[...g.querySelectorAll('img')];
+  if(t.length!==4||t.some(i=>!i.naturalWidth))return;const w=t.filter(i=>i.naturalWidth>i.naturalHeight*1.2);
+  if(w.length===2){w.forEach(i=>i.parentNode.classList.add('large'));g.classList.add('mix')}},true);
+addEventListener('pointercancel',()=>{x0=null});
+L.addEventListener('dragstart',e=>e.preventDefault());
+L.addEventListener('click',e=>{if(!libre||glisse)return;
+  const g=e.target.closest('.gr button');
+  if(g){$('grand').firstElementChild.src=g.firstElementChild.src;$('grand').classList.add('on');$('grand').focus();return}
+  if(n===0)va(1)});
+$('grand').onclick=()=>$('grand').classList.remove('on');
+$('ap').onclick=()=>{if(!libre)return;n===P.length-1?remballe():va(n+1)};
+$('av').onclick=()=>{if(libre)va(n-1)};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('grand').classList.remove('on');
+  if(!libre||$('grand').classList.contains('on'))return;
+  if(e.key==='ArrowRight')va(n+1);if(e.key==='ArrowLeft')va(n-1);
+  if(n===0&&(e.key==='Enter'||e.key===' '))va(1)});
+}
+</script>
+</body>
+</html>
