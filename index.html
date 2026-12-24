@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pour Jade</title>
-<meta name="claude:search" content="Un cadeau d'anniversaire interactif : on appuie sur un paquet posé devant un sapin de Noël, il s'ouvre et un livre de photos « Nos moments » en sort. On tourne les pages mois par mois jusqu'à 2027, puis le cadeau se remballe et se pose au pied du sapin. Pages rose fluo décorées de roses rouges, de cœurs et de vagues. Carte d'anniversaire animée, album photo, livre souvenir.">
+<meta name="claude:search" content="Un cadeau d'anniversaire interactif : on appuie sur un paquet posé devant un sapin de Noël, il s'ouvre et un livre de photos « Nos moments » en sort. On tourne les pages mois par mois jusqu'à 2027, puis le cadeau se remballe et se pose au pied du sapin. Pages blanches et rose fluo décorées de roses rouges, de cœurs et de vagues. Carte d'anniversaire animée, album photo, livre souvenir.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,16 +70,16 @@ body:is([data-e=livre],[data-e=lecture]) #livre{visibility:visible;transform:non
 .mois h2{font-size:calc(var(--pl)*.125);margin:0 0 3%;padding-left:2%}
 .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .r>:not(.deco){position:relative;z-index:1}
-.mois .r{padding-bottom:18%}.mois .r,.mot .r{background:#ff7cc0}.mois:nth-child(even) .r{background:#ff5cb0}
+.mois .r{padding-bottom:18%}.mois .r,.mot .r{background:#fff}
 .r,.v{border-color:#e0107a}.v,.couverture .v{background:#ff2a95}
 .gr{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4%}
-.gr button{background:#fff;padding:5px 5px 14px;border:1px solid #e2d6c4;transform:rotate(var(--a));height:100%;width:100%}
+.gr button{background:#fff;padding:5px 5px 14px;border:1px solid #ff9fd3;transform:rotate(var(--a));height:100%;width:100%}
 .gr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;background:#e7dac6}
 .gr.n1{grid-template:minmax(0,1fr)/minmax(0,1fr);padding:4% 6%}
 .gr.n2{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr);padding:0 9%}
 .gr.mix{grid-template:repeat(2,minmax(0,1fr)) minmax(0,1.1fr)/repeat(2,minmax(0,1fr));gap:3%}.gr.mix .large{grid-column:1/3;order:-1;width:80%;justify-self:center}
 .gr.n3 button:first-child{grid-column:1/3}
-.fin .r{background:#ff7cc0;justify-content:center;padding:9% 8% 10%}
+.fin .r{background:#fff;justify-content:center;padding:9% 8% 10%}
 .fin h2{font-size:calc(var(--pl)*.25);line-height:.95;font-style:normal;margin-bottom:4%}
 .fin .it{font-size:calc(var(--pl)*.073);margin-bottom:5%}
 .fin p{margin:0 0 3.5%;font-size:max(13px,calc(var(--pl)*.039));line-height:1.45}
@@ -179,7 +179,7 @@ const V=(y,h,c)=>`<path fill="${c}" d="M0 ${y}q5 ${-h} 10 0${' t10 0'.repeat(9)}
 const F=(y,x,n,c)=>`<path fill="none" stroke="${c}" stroke-width="1" stroke-linecap="round" d="M${x} ${y}q2.500 -3 5 0${' t5 0'.repeat(n)}"/>`;
 const H=(x,y,t,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a})" fill="${c}"><use href="#coeur" x="${-t/2}" y="${-t/2}" width="${t}" height="${t}"/></g>`;
 const R=(x,y,t,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><use href="#rose" x="${-t/2}" y="${-t*.75}" width="${t}" height="${t*1.5}"/></g>`;
-const p1='#ff9fd3',p2='#ff1f8f',p3='#d4006a',ro='#e30a24',bl='#fff';
+const p1='#ff9fd3',p2='#ff1f8f',p3='#d4006a',ro='#e30a24',bl='#ff4fae';
 // semis de cœurs dans les marges, de chaque côté des photos
 const bords=k=>[24,38,52,66,80,94,108,121].map((y,i)=>H(i%2?2.800:3.500,y+k,3.800,i%2?14:-14,[bl,ro,p3][(i+k)%3])+H(i%2?97:96.300,y+6-k,3.800,i%2?-12:12,[ro,bl,p3][(i+k)%3])).join('');
 const MOTIFS=[
@@ -194,7 +194,7 @@ const deco=(c,i)=>`<svg class="deco" viewBox="0 0 100 142" aria-hidden="true">${
  :bords(i%3)+MOTIFS[i%4]()}</svg>`;
 // page de gauche : semis de cœurs et roses
 const gauche=`<svg class="deco" viewBox="0 0 100 142" aria-hidden="true">${Array.from({length:63},(_,k)=>{const l=Math.floor(k/7),x=8+(k%7)*14+(l%2?5:-1),y=9+l*15.500;
- return k%9===4?R(x,y,10,k%2?14:-14):H(x,y,[7,5,8.500][k%3],[-14,10,16,-8][k%4],[bl,ro,'#ffb3dc',p3][k%4])}).join('')}</svg>`;
+ return k%9===4?R(x,y,10,k%2?14:-14):H(x,y,[7,5,8.500][k%3],[-14,10,16,-8][k%4],['#fff',ro,'#ffb3dc',p3][k%4])}).join('')}</svg>`;
 L.innerHTML=pages.map(([c,h],i)=>`<section class="p ${c}"><div class="r">${deco(c,i)}${h}</div><div class="v">${gauche}</div></section>`).join('');
 const P=[...L.children];let n=0,libre=false;
 const charge=i=>P[i]?.querySelectorAll('img[data-src]').forEach(g=>{g.src=g.dataset.src;g.removeAttribute('data-src')});
