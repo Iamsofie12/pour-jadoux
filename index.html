@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pour Jade</title>
-<meta name="claude:search" content="Un cadeau d'anniversaire interactif : on appuie sur un paquet posé devant un sapin de Noël, il s'ouvre et un livre de photos « Nos moments » en sort. On tourne les pages mois par mois jusqu'à 2027, puis le cadeau se remballe et se pose au pied du sapin. Carte d'anniversaire animée, album photo, livre souvenir.">
+<meta name="claude:search" content="Un cadeau d'anniversaire interactif : on appuie sur un paquet posé devant un sapin de Noël, il s'ouvre et un livre de photos « Nos moments » en sort. On tourne les pages mois par mois jusqu'à 2027, puis le cadeau se remballe et se pose au pied du sapin. Pages décorées de roses, de cœurs et de vagues roses. Carte d'anniversaire animée, album photo, livre souvenir.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,12 +69,15 @@ body:is([data-e=livre],[data-e=lecture]) #livre{visibility:visible;transform:non
 .mot h2{font-size:calc(var(--pl)*.115);margin-bottom:7%}
 .mot p{margin:0 0 5%;font-size:max(15px,calc(var(--pl)*.045))}
 .mois h2{font-size:calc(var(--pl)*.125);margin:0 0 3%;padding-left:2%}
+.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.r>:not(.deco){position:relative;z-index:1}
+.mois .r{padding-bottom:18%}.mois:nth-child(even) .r{background:#fbe7e8}.mot .r{background:#fdf0ee}
 .gr{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4%}
 .gr button{background:#fff;padding:5px 5px 14px;border:1px solid #e2d6c4;transform:rotate(var(--a));height:100%;width:100%}
 .gr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;background:#e7dac6}
 .gr.n1{grid-template:minmax(0,1fr)/minmax(0,1fr);padding:4% 6%}
 .gr.n2{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr);padding:0 9%}
-.gr.mix{grid-template:repeat(2,minmax(0,1fr)) minmax(0,1.35fr)/repeat(2,minmax(0,1fr));gap:3%}.gr.mix .large{grid-column:1/3;order:-1;width:80%;justify-self:center}
+.gr.mix{grid-template:repeat(2,minmax(0,1fr)) minmax(0,1.1fr)/repeat(2,minmax(0,1fr));gap:3%}.gr.mix .large{grid-column:1/3;order:-1;width:80%;justify-self:center}
 .gr.n3 button:first-child{grid-column:1/3}
 .fin .r{background:var(--beurre);justify-content:center;padding:6% 9%}
 .fin h2{font-size:calc(var(--pl)*.3);line-height:.95;font-style:normal;margin-bottom:4%}
@@ -141,6 +144,14 @@ body[data-e=livre]:not(.fini) #ouvrir{display:block}
         <text x="186" y="152" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="16" fill="#2e211b">Pour toi,</text><text x="186" y="172" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="16" fill="#2e211b">ma bestie</text></g>
     </svg>
   </button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="coeur" viewBox="0 0 24 24"><path d="M12 21.5C4 15 1.6 11 1.8 7.4 2 3.6 5 2 7.4 2.3c2.300.3 3.900 1.800 4.700 3.900C13 3.900 14.800 2.400 17 2.300c2.800-.1 5.200 2 5.200 5.200 0 3.800-2.700 8-10.200 14z"/></symbol>
+  <symbol id="rose" viewBox="0 0 40 40">
+    <path d="M9 27C2 27 0 33 1 38c6 0 11-3 11-9zM31 27c7 0 9 6 8 11-6 0-11-3-11-9z" fill="#6f9a80"/>
+    <g fill="currentColor"><circle cx="20" cy="10.500" r="8"/><circle cx="29" cy="17" r="8"/><circle cx="25.500" cy="27" r="8"/><circle cx="14.500" cy="27" r="8"/><circle cx="11" cy="17" r="8"/></g>
+    <circle cx="20" cy="19" r="9.500" fill="#d9627c"/><path d="M20 19.500c-1.500-2.500 2.500-4 4-1.300 1.800 3.300-2 6.300-5.400 5.300-4.600-1.300-5-7.500-1-9.800 4.800-2.700 10.800.8 10.900 6.200" fill="none" stroke="#fbdde2" stroke-width="1.700" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
 <div id="voile"></div>
 <div id="livre" aria-live="polite"></div>
 <p id="ouvrir">Appuie sur le livre</p>
@@ -159,7 +170,23 @@ const pages=[
  ['mot','<h2>Pour toi, ma bestie</h2><p>Je voulais te souhaiter un joyeux anniversaire, Jade.</p><p>Sache que je tiens beaucoup à toi.</p><p>Et comme on en a vécu, des choses, cette année, je t’ai fait un petit livre avec nos moments.</p>'],
  ...mois.map(m=>['mois',`<h2>${NOMS[m.mois-1]}</h2><div class="gr n${m.photos.length}">${m.photos.map((s,i)=>`<button style="--a:${A[i%4]}deg" aria-label="Agrandir la photo"><img data-src="${s}" alt="Jade et Sofie, ${NOMS[m.mois-1].toLowerCase()} 2026"></button>`).join('')}</div>`]),
  ['fin','<h2>2027</h2><div class="it">Pour encore plus de moments ensemble</div><p>J’espère que tu vas bien profiter de tes vacances à l’île de la Réunion, chez toi.</p><p>Hâte de te retrouver fin janvier à Montpellier, comme ça je pourrai te donner tes cadeaux.</p><p>Profite, et à très vite. Un gros bisou.</p><div class="it signe">Sofie</div><p class="tag">#mabestie</p>']];
-L.innerHTML=pages.map(([c,h])=>`<section class="p ${c}"><div class="r">${h}</div><div class="v"></div></section>`).join('');
+// décos : cœurs [x,y,taille,angle,couleur], roses [x,y,taille,couleur], vagues ; page = 100 x 142
+const V=(y,h,c)=>`<path fill="${c}" d="M0 ${y}q5 ${-h} 10 0${' t10 0'.repeat(9)}V143H0z"/>`;
+const F=(y,x,n,c)=>`<path fill="none" stroke="${c}" stroke-width="1" stroke-linecap="round" d="M${x} ${y}q2.500 -3 5 0${' t5 0'.repeat(n)}"/>`;
+const H=(x,y,t,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a})" fill="${c}"><use href="#coeur" x="${-t/2}" y="${-t/2}" width="${t}" height="${t}"/></g>`;
+const R=(x,y,t,c)=>`<g color="${c}"><use href="#rose" x="${x-t/2}" y="${y-t/2}" width="${t}" height="${t}"/></g>`;
+const p1='#f7c3cc',p2='#ee9bad',p3='#d9627c';
+const MOTIFS=[
+ ()=>V(135,4,p1)+V(138.500,-3,p2)+R(88,11,15,p2)+H(75,8,6,-14,p3)+H(77.500,16,3.500,12,p2)+H(12,132,5,-12,p3)+H(20,134,3,10,p2),
+ ()=>V(137,3,p2)+H(90,9,10,14,p2)+H(80,14,5.500,-16,p3)+H(96,18,3.500,8,p3)+F(6,71,2,p2)+R(90,134,13,p1)+H(79,133,4,-12,p3),
+ ()=>V(136,-4,p1)+V(139,3,p3)+F(8,73,3,p3)+F(12,73,3,p2)+F(16,73,3,p1)+R(11,134,13,p2)+H(22,133,4.500,14,p3)+H(92,132,5.500,12,p2),
+ ()=>V(138,3,p1)+R(80,10,11,p1)+R(91,14,13,p2)+H(71,16,3.500,-10,p3)+H(38,133,4,-14,p2)+H(50,132,6,0,p3)+H(62,133,4,14,p2)+F(133,8,3,p2)+F(133,72,3,p2)];
+const deco=(c,i)=>`<svg class="deco" viewBox="0 0 100 142" aria-hidden="true">${
+ c==='couverture'?R(19,24,17,p2)+H(32,20,5,-12,p1)+H(18,37,4,10,p2)+R(80,117,18,p2)+R(67,122,11,p1)+H(83,103,5,14,p1)+H(55,124,4,-10,p2)
+ :c==='mot'?V(130,5,p1)+V(135,-4,p2)+V(139,3,p3)+R(85,17,20,p2)+R(71,12,12,p1)+H(88,33,6,14,p3)+H(12,14,8,-14,p2)+H(22,19,4,10,p3)+F(12,32,4,p2)+H(16,124,6,-12,p3)+H(84,123,5,12,p2)
+ :c==='fin'?V(136,4,p1)+V(139,-3,p2)+R(88,12,15,p2)+H(75,8,5,-14,p3)+H(92,25,5,12,p3)+R(86,121,17,p2)+R(73,126,11,p1)+H(63,127,4,-12,p3)
+ :MOTIFS[i%4]()}</svg>`;
+L.innerHTML=pages.map(([c,h],i)=>`<section class="p ${c}"><div class="r">${deco(c,i)}${h}</div><div class="v"></div></section>`).join('');
 const P=[...L.children];let n=0,libre=false;
 const charge=i=>P[i]?.querySelectorAll('img[data-src]').forEach(g=>{g.src=g.dataset.src;g.removeAttribute('data-src')});
 function va(i){
