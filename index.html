@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Pour Jade</title>
-<meta name="claude:search" content="Un cadeau d'anniversaire interactif : on appuie sur un paquet posé devant un sapin de Noël, il s'ouvre et un livre de photos « Nos moments » en sort. On tourne les pages mois par mois jusqu'à 2027, puis le cadeau se remballe et se pose au pied du sapin. Pages blanches et rose fluo décorées de roses rouges, de cœurs et de vagues. Carte d'anniversaire animée, album photo, livre souvenir.">
+<meta name="claude:search" content="Un cadeau d'anniversaire interactif : on appuie sur un paquet posé devant un sapin de Noël, il s'ouvre et un livre de photos « Nos moments » en sort. On tourne les pages mois par mois jusqu'à 2027, puis le cadeau se remballe et se pose au pied du sapin. Photos bord à bord, mois en grosses lettres rose fluo et cœurs simples. Carte d'anniversaire animée, album photo, livre souvenir.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--mur:#a63d3a;--mur2:#973532;--sol:#6b3a26;--sol2:#5a2f1e;--sapin:#1f5140;--sapin2:#173f32;--beurre:#fcf0b6;--creme:#f6efe4;--encre:#2e211b;
+:root{color-scheme:light;--mur:#a63d3a;--mur2:#973532;--sol:#6b3a26;--sol2:#5a2f1e;--sapin:#1f5140;--sapin2:#173f32;--beurre:#fcf0b6;--creme:#f6efe4;--encre:#2e211b;--fluo:#ff2e9f;
 --pl:min(86vw,410px,59vh);--ph:calc(var(--pl)*1.42);--b:min(54vw,250px,30vh)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -56,34 +56,35 @@ body:is([data-e=livre],[data-e=lecture]) #livre{visibility:visible;transform:non
 .p{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.3,1);pointer-events:none}
 .p.ici{pointer-events:auto}
 .p.t{transform:rotateY(-180deg)}
-.r,.v{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 10px 10px 3px;overflow:hidden;background:var(--creme);border:1px solid #dccdb7}
-.v{transform:rotateY(180deg);border-radius:10px 3px 3px 10px;background:#efe3cf}
-.r{border-left:7px solid #e0107a;padding:6% 6% 5%;display:flex;flex-direction:column}
-.couverture .r{background:#0a7a34;border:0;border-left:14px solid #065a25;color:var(--beurre);align-items:center;justify-content:center;text-align:center;cursor:pointer}
-.couverture .r::after{content:"";position:absolute;inset:16px;border:2px solid var(--beurre);border-radius:4px;pointer-events:none}
-.couverture h2{font-size:calc(var(--pl)*.175)}
-.couverture p{margin:14px 0 0;font-size:calc(var(--pl)*.05);font-weight:500}
-.mot{justify-content:center}
-.mot .r{justify-content:center;padding:10%}.mot p,.fin p{font-weight:500;color:#1f0a14}
-.mot h2{font-size:calc(var(--pl)*.115);margin-bottom:7%}
-.mot p{margin:0 0 5%;font-size:max(15px,calc(var(--pl)*.045))}
-.mois h2{font-size:calc(var(--pl)*.125);margin:0 0 3%;padding-left:2%}
-.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.r>:not(.deco){position:relative;z-index:1}
-.mois .r{padding-bottom:18%}.mois .r,.mot .r{background:#fff}
-.r,.v{border-color:#e0107a}.v,.couverture .v{background:#ff2a95}
-.gr{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4%}
-.gr button{background:#fff;padding:5px 5px 14px;border:1px solid #ff9fd3;transform:rotate(var(--a));height:100%;width:100%}
-.gr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;background:#e7dac6}
-.gr.n1{grid-template:minmax(0,1fr)/minmax(0,1fr);padding:4% 6%}
-.gr.n2{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr);padding:0 9%}
-.gr.mix{grid-template:repeat(2,minmax(0,1fr)) minmax(0,1.1fr)/repeat(2,minmax(0,1fr));gap:3%}.gr.mix .large{grid-column:1/3;order:-1;width:80%;justify-self:center}
+.r,.v{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.r{background:#fff;border-radius:3px 10px 10px 3px;padding:9%;display:flex;flex-direction:column;justify-content:center}
+.v{background:var(--fluo);transform:rotateY(180deg);border-radius:10px 3px 3px 10px;display:grid;place-items:center}
+.coeur{fill:currentColor;display:block}
+.v .coeur{width:26%;color:#fff}
+.gros{font:700 calc(var(--pl)*.17)/.86 Poppins,Helvetica,Arial,sans-serif;letter-spacing:-.045em;color:var(--fluo);margin:0;transform:rotate(-5deg);position:relative;width:max-content}
+.gros span{display:block;width:max-content;position:relative}.gros.l3{font-size:calc(var(--pl)*.145)}.gros span:nth-of-type(2){margin-left:.42em}.gros span:nth-of-type(3){margin-left:.12em}
+.gros .coeur{position:absolute;width:.46em;right:-.56em;top:.02em;transform:rotate(14deg)}
+.couverture .r{background:var(--fluo);align-items:center;cursor:pointer}
+.couverture .gros{color:#fff;font-size:calc(var(--pl)*.2)}
+.bulle{position:relative;margin:13% 0 0;padding:.55em 1.1em;border-radius:1.4em;background:#efe6d0;color:#2a1013;font-weight:500;font-size:calc(var(--pl)*.055);line-height:1.2;transform:rotate(6deg)}
+.bulle::after{content:"";position:absolute;right:.5em;bottom:-.42em;width:1em;height:1em;background:inherit;clip-path:polygon(0 0,100% 20%,100% 100%)}
+.mot .gros{font-size:calc(var(--pl)*.15);margin-bottom:11%}
+.mot p{margin:0 0 5%;font-size:max(15px,calc(var(--pl)*.045));font-weight:500}
+.mois .r{padding:3.5%}
+.gr{flex:1;min-height:0;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+.gr button{width:100%;height:100%;overflow:hidden}
+.gr button:focus-visible{outline-offset:-4px}
+.gr img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;background:#ffe3f2}
+.gr.n1{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.gr.n2{grid-template:repeat(2,minmax(0,1fr))/minmax(0,1fr)}
 .gr.n3 button:first-child{grid-column:1/3}
-.fin .r{background:#fff;justify-content:center;padding:9% 8% 10%}
-.fin h2{font-size:calc(var(--pl)*.25);line-height:.95;font-style:normal;margin-bottom:4%}
-.fin .it{font-size:calc(var(--pl)*.073);margin-bottom:5%}
-.fin p{margin:0 0 3.5%;font-size:max(13px,calc(var(--pl)*.039));line-height:1.45}
-.fin .signe{font-size:calc(var(--pl)*.1);margin:2% 0 0}
+.gr.mix{grid-template:repeat(2,minmax(0,1fr)) minmax(0,1.25fr)/repeat(2,minmax(0,1fr))}.gr.mix .large{grid-column:1/3;order:-1}
+.mois .gros{position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none}
+.mois .gr.mix+.gros{top:62%}
+.fin .gros{font-size:calc(var(--pl)*.29);margin-bottom:5%}
+.fin .it{font:600 calc(var(--pl)*.056)/1.25 Montserrat,Helvetica,sans-serif;color:var(--fluo);margin-bottom:6%}
+.fin p{margin:0 0 3.5%;font-size:max(13px,calc(var(--pl)*.039));line-height:1.5;font-weight:500}
+.fin .signe{font:700 calc(var(--pl)*.09)/1 Poppins,Helvetica,sans-serif;letter-spacing:-.04em;color:var(--fluo);margin:3% 0 0}
 .fin .tag{font-weight:600;margin:2% 0 0}
 
 #nav{position:fixed;left:0;right:0;bottom:max(12px,2vh);z-index:6;display:none;justify-content:center;align-items:center;gap:14px;color:var(--creme)}
@@ -146,15 +147,6 @@ body[data-e=livre]:not(.fini) #ouvrir{display:block}
   </button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="coeur" viewBox="0 0 24 24"><path d="M12 21.5C4 15 1.6 11 1.8 7.4 2 3.6 5 2 7.4 2.3c2.300.3 3.900 1.800 4.700 3.900C13 3.900 14.800 2.400 17 2.300c2.800-.1 5.200 2 5.200 5.200 0 3.800-2.700 8-10.200 14z"/></symbol>
-  <symbol id="rose" viewBox="0 0 40 60">
-    <path d="M20 33c1 10 0 18-2 26" fill="none" stroke="#067a2b" stroke-width="2.600" stroke-linecap="round"/>
-    <path d="M19.500 50C13 51 6 48 3 40c8-1 15 2 16.500 10z" fill="#0fae42"/><path d="M20 46c2-8 9-11 17-10-2 8-9 12-17 10z" fill="#067a2b"/>
-    <path d="M20 35C8 35 3 25 5 13c4-1 7 0 9 2 1-6 4-9 7-9 4 0 6 3 7 8 2-2 5-2 7-1 2 12-3 22-15 22z" fill="#e30a24"/>
-    <path d="M13 15c1-7 4-10 8-10s7 4 7 10c-1 4-4 6-8 6s-6-2-7-6z" fill="#f5283f"/>
-    <path d="M5 13c6 2 13 9 15 22C8 35 3 25 5 13z" fill="#c00219"/><path d="M35 13c-7 2-13 9-15 22 12 0 17-10 15-22z" fill="#e30a24"/>
-    <path d="M35 13c-7 2-13 9-15 22M17 13c0-3 6-4 7-.500 1 3-4 5-6 2.500M14 15c1 4 9 5 13.500 0" fill="none" stroke="#7d0010" stroke-width="1.300" stroke-linecap="round"/>
-    <path d="M11 32c3 0 6 1 9 4 3-3 6-4 9-4-2 5-5 7-9 7s-7-2-9-7z" fill="#0fae42"/>
-  </symbol>
 </defs></svg>
 <div id="voile"></div>
 <div id="livre" aria-live="polite"></div>
@@ -168,34 +160,15 @@ body[data-e=livre]:not(.fini) #ouvrir{display:block}
 const $=i=>document.getElementById(i),B=document.body,L=$('livre');
 const NOMS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const mois=(window.MOIS||[]).filter(m=>m.photos.length);
-const A=[-2.2,1.6,1.8,-1.4];
+const COEUR='<svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><use href="#coeur"/></svg>';
+const gros=(...l)=>`<h2 class="gros l${l.length}" aria-label="${l.join('')}">${l.map((x,i)=>`<span aria-hidden="true">${x}${i?'':COEUR}</span>`).join('')}</h2>`;
+const LETTRES=['jan vier','fé vrier','ma rs','av ril','mai','ju in','juil let','ao ût','sep tem bre','oc to bre','no vem bre','dé cem bre'];
 const pages=[
- ['couverture','<h2>Nos moments</h2><p>Jade et Sofie, 2026</p>'],
- ['mot','<h2>Pour toi, ma bestie</h2><p>Je voulais te souhaiter un joyeux anniversaire, Jade.</p><p>Sache que je tiens beaucoup à toi.</p><p>Et comme on en a vécu, des choses, cette année, je t’ai fait un petit livre avec nos moments.</p>'],
- ...mois.map(m=>['mois',`<h2>${NOMS[m.mois-1]}</h2><div class="gr n${m.photos.length}">${m.photos.map((s,i)=>`<button style="--a:${A[i%4]}deg" aria-label="Agrandir la photo"><img data-src="${s}" alt="Jade et Sofie, ${NOMS[m.mois-1].toLowerCase()} 2026"></button>`).join('')}</div>`]),
- ['fin','<h2>2027</h2><div class="it">Pour encore plus de moments ensemble</div><p>J’espère que tu vas bien profiter de tes vacances à l’île de la Réunion, chez toi.</p><p>Hâte de te retrouver fin janvier à Montpellier, comme ça je pourrai te donner tes cadeaux.</p><p>Profite, et à très vite. Un gros bisou.</p><div class="it signe">Sofie</div><p class="tag">#mabestie</p>']];
-// décos : cœurs [x,y,taille,angle,couleur], roses [x,y,taille,couleur], vagues ; page = 100 x 142
-const V=(y,h,c)=>`<path fill="${c}" d="M0 ${y}q5 ${-h} 10 0${' t10 0'.repeat(9)}V143H0z"/>`;
-const F=(y,x,n,c)=>`<path fill="none" stroke="${c}" stroke-width="1" stroke-linecap="round" d="M${x} ${y}q2.500 -3 5 0${' t5 0'.repeat(n)}"/>`;
-const H=(x,y,t,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a})" fill="${c}"><use href="#coeur" x="${-t/2}" y="${-t/2}" width="${t}" height="${t}"/></g>`;
-const R=(x,y,t,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><use href="#rose" x="${-t/2}" y="${-t*.75}" width="${t}" height="${t*1.5}"/></g>`;
-const p1='#ff9fd3',p2='#ff1f8f',p3='#d4006a',ro='#e30a24',bl='#ff4fae';
-// semis de cœurs dans les marges, de chaque côté des photos
-const bords=k=>[24,38,52,66,80,94,108,121].map((y,i)=>H(i%2?2.800:3.500,y+k,3.800,i%2?14:-14,[bl,ro,p3][(i+k)%3])+H(i%2?97:96.300,y+6-k,3.800,i%2?-12:12,[ro,bl,p3][(i+k)%3])).join('');
-const MOTIFS=[
- ()=>V(134,4,p1)+V(138,-3,p2)+R(89,11,12,12)+H(75,8,7,-14,ro)+H(79,16.500,4,12,bl)+H(68,14,3.500,-8,p3)+R(12,131,11,-14)+H(24,131,6,12,ro)+H(33,134,4,-10,bl)+H(43,131,5,8,p3)+H(56,133,6,-10,ro)+H(67,131,4,12,bl)+H(78,133,6,-8,p3)+H(90,131,6,12,ro),
- ()=>V(136,3,p2)+H(91,9,11,14,ro)+H(79,13,6.500,-16,bl)+H(96,19,4,8,p3)+H(70,7,4.500,10,p3)+R(90,130,11,14)+H(79,131,6,-12,ro)+H(68,133,4,10,bl)+H(57,131,6,-8,p3)+H(45,133,5,12,ro)+H(33,131,4,-10,bl)+H(21,132,7,-10,ro)+H(9,131,5,12,p3),
- ()=>V(135,-4,p1)+V(139,3,p3)+F(7,73,3,bl)+F(11,73,3,ro)+F(15,73,3,bl)+R(11,130,11,-12)+R(90,130,11,12)+H(22,133,5,14,ro)+H(33,131,4,-10,bl)+H(50,132,8,0,ro)+H(66,131,4,10,bl)+H(78,133,5,-12,ro),
- ()=>V(137,3,p1)+R(80,11,11,-12)+R(91,11,12,12)+H(69,8,5,-10,ro)+H(70,16,3.500,12,bl)+H(38,131,5,-14,bl)+H(50,131,8,0,ro)+H(62,131,5,14,bl)+F(132,8,3,ro)+F(132,72,3,ro)+H(30,132,4,8,p3)+H(69.500,132,4,-8,p3)];
-const deco=(c,i)=>`<svg class="deco" viewBox="0 0 100 142" aria-hidden="true">${
- c==='couverture'?R(19,28,16,-14)+R(32,25,12,10)+H(45,20,6,12,p2)+H(16,46,6,-12,p2)+H(56,25,4,-8,p1)+H(24,49,3.500,10,p1)+H(70,19,5,10,p2)+H(81,27,7,14,p2)+H(82,40,4,-10,p1)+R(80,115,18,12)+R(65,119,13,-10)+H(83,95,6,14,p2)+H(52,122,6,-10,p2)+H(41,119,4,12,p1)+H(28,122,6,-12,p2)+H(18,112,5,10,p1)+H(17,100,6,-10,p2)
- :c==='mot'?bords(0)+V(130,5,p1)+V(135,-4,p2)+V(139,3,p3)+R(87,18,17,14)+R(72,16,14,-8)+H(12,12,11,-14,ro)+H(24,18,6,10,bl)+H(35,10,7,-8,p3)+H(47,17,5,12,ro)+H(58,9,6,-10,bl)+H(14,123,8,-12,ro)+H(28,125,5,10,bl)+H(41,122,7,-8,p3)+H(54,125,6,10,ro)+H(66,122,5,-10,bl)+R(85,122,14,12)
- :c==='fin'?bords(1)+V(137,4,p1)+V(140,-3,p2)+R(88,16,15,12)+H(74,8,7,-14,ro)+H(62,11,4.500,10,bl)+H(48,7,6,-10,p3)+H(34,10,5,12,ro)+H(20,7,6,-12,bl)+H(8,11,5,8,p3)+R(88,124,12,12)+R(76,126,10,-10)+H(66,127,5,-12,ro)+H(59,122,4,12,bl)
- :bords(i%3)+MOTIFS[i%4]()}</svg>`;
-// page de gauche : semis de cœurs et roses
-const gauche=`<svg class="deco" viewBox="0 0 100 142" aria-hidden="true">${Array.from({length:63},(_,k)=>{const l=Math.floor(k/7),x=8+(k%7)*14+(l%2?5:-1),y=9+l*15.500;
- return k%9===4?R(x,y,10,k%2?14:-14):H(x,y,[7,5,8.500][k%3],[-14,10,16,-8][k%4],['#fff',ro,'#ffb3dc',p3][k%4])}).join('')}</svg>`;
-L.innerHTML=pages.map(([c,h],i)=>`<section class="p ${c}"><div class="r">${deco(c,i)}${h}</div><div class="v">${gauche}</div></section>`).join('');
+ ['couverture',gros('nos','mo','ments')+'<p class="bulle">Jade et Sofie, 2026</p>'],
+ ['mot',gros('pour toi','ma bestie')+'<p>Je voulais te souhaiter un joyeux anniversaire, Jade.</p><p>Sache que je tiens beaucoup à toi.</p><p>Et comme on en a vécu, des choses, cette année, je t’ai fait un petit livre avec nos moments.</p>'],
+ ...mois.map(m=>['mois',`<div class="gr n${m.photos.length}">${m.photos.map((s,i)=>`<button aria-label="Agrandir la photo"><img data-src="${s}" alt="Jade et Sofie, ${NOMS[m.mois-1].toLowerCase()} 2026"></button>`).join('')}</div>${gros(...LETTRES[m.mois-1].split(' '))}`]),
+ ['fin',gros('2027')+'<div class="it">Pour encore plus de moments ensemble</div><p>J’espère que tu vas bien profiter de tes vacances à l’île de la Réunion, chez toi.</p><p>Hâte de te retrouver fin janvier à Montpellier, comme ça je pourrai te donner tes cadeaux.</p><p>Profite, et à très vite. Un gros bisou.</p><div class="it signe">Sofie</div><p class="tag">#mabestie</p>']];
+L.innerHTML=pages.map(([c,h])=>`<section class="p ${c}"><div class="r">${h}</div><div class="v">${COEUR}</div></section>`).join('');
 const P=[...L.children];let n=0,libre=false;
 const charge=i=>P[i]?.querySelectorAll('img[data-src]').forEach(g=>{g.src=g.dataset.src;g.removeAttribute('data-src')});
 function va(i){
